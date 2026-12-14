@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Details Form</title>
+  <meta name="description" content="Collect and manage user details with a clean, responsive form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+  </div>
+
+  <div class="app">
+    <header class="page-header">
+      <p class="eyebrow">Profile Manager</p>
+      <h1 class="page-title">User Details <span class="title-accent">Form</span></h1>
+      <p class="page-subtitle">Add a user profile, preview the photo, and manage saved details in one place.</p>
+    </header>
+
+    <main class="layout">
+      <!-- Form Panel -->
+      <section class="panel form-panel" aria-labelledby="form-heading">
+        <div class="panel-header">
+          <div class="panel-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <line x1="19" y1="8" x2="19" y2="14"/>
+              <line x1="22" y1="11" x2="16" y2="11"/>
+            </svg>
+          </div>
+          <div>
+            <p class="panel-kicker" id="form-mode-label">New entry</p>
+            <h2 class="panel-title" id="form-heading">Add user details</h2>
+          </div>
+        </div>
+
+        <div id="form-feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+
+        <form id="user-form" novalidate>
+          <input type="hidden" id="entry-id" name="entryId" value="">
+
+          <div class="field">
+            <label class="field-label" for="fullName">Full Name <span class="req" aria-hidden="true">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input type="text" id="fullName" name="fullName" class="input" placeholder="e.g. Priya Sharma" autocomplete="name" required aria-required="true" aria-describedby="err-fullName" maxlength="60">
+            </div>
+            <p class="error-msg" id="err-fullName" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="email">Email ID <span class="req" aria-hidden="true">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <input type="email" id="email" name="email" class="input" placeholder="e.g. priya@example.com" autocomplete="email" required aria-required="true" aria-describedby="err-email" maxlength="80">
+            </div>
+            <p class="error-msg" id="err-email" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="contact">Contact Number <span class="req" aria-hidden="true">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12.21 19.79 19.79 0 0 1 1.61 3.54 2 2 0 0 1 3.6 1.34h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.09 6.09l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span class="input-prefix">+91</span>
+              <input type="tel" id="contact" name="contact" class="input input-with-prefix" placeholder="10-digit mobile number" autocomplete="tel" required aria-required="true" aria-describedby="err-contact" inputmode="numeric" maxlength="10">
+            </div>
+            <p class="field-hint">Enter a 10-digit Indian mobile number (starts with 6-9).</p>
+            <p class="error-msg" id="err-contact" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="imageUrl">Image URL <span class="req" aria-hidden="true">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </span>
+              <input type="url" id="imageUrl" name="imageUrl" class="input" placeholder="https://example.com/photo.jpg" autocomplete="url" required aria-required="true" aria-describedby="err-imageUrl">
+            </div>
+            <p class="error-msg" id="err-imageUrl" role="alert"></p>
+          </div>
+
+          <!-- Image Preview -->
+          <div class="preview-block" id="preview-block">
+            <p class="preview-label">Image preview</p>
+            <div class="preview-frame" id="preview-frame">
+              <div class="preview-placeholder" id="preview-placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>A preview will appear when you enter a valid image URL</span>
+              </div>
+              <img id="image-preview" class="preview-img" alt="Profile preview" src="" />
+              <p class="preview-error" id="preview-error">Could not load this image. Please check the URL.</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+              <span class="btn-text">Submit</span>
+              <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button type="button" class="btn btn-ghost" id="reset-btn">Clear form</button>
+          </div>
+          <p class="form-note"><span class="req">*</span> All fields are required.</p>
+        </form>
+      </section>
+
+      <!-- Submitted Details Panel -->
+      <section class="panel list-panel" aria-labelledby="list-heading">
+        <div class="panel-header panel-header-row">
+          <div class="panel-header-left">
+            <div class="panel-icon panel-icon-alt" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div>
+              <p class="panel-kicker">Saved profiles</p>
+              <h2 class="panel-title" id="list-heading">Submitted details</h2>
+            </div>
+          </div>
+          <span class="count-badge" id="count-badge" aria-label="0 saved profiles">0</span>
+        </div>
+
+        <div id="cards-container" class="cards-container">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-illustration" aria-hidden="true">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                <line x1="9" y1="12" x2="15" y2="12"/>
+                <line x1="9" y1="16" x2="13" y2="16"/>
+              </svg>
+            </div>
+            <h3 class="empty-title">No profiles yet</h3>
+            <p class="empty-text">Submitted user details will appear here as cards. Fill out the form to add the first one.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Built with care &middot; User Details Form</p>
+    </footer>
+  </div>
+
+  <!-- Delete confirmation modal -->
+  <div class="modal-overlay" id="delete-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="delete-modal-title">
+    <div class="modal">
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      </div>
+      <h3 class="modal-title" id="delete-modal-title">Delete this profile?</h3>
+      <p class="modal-text">This will remove <strong id="delete-modal-name">this user</strong>'s details. This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete</button>
+        <button type="button" class="btn btn-ghost" id="cancel-delete-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
