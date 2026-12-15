@@ -19,7 +19,7 @@ const { URL } = require('node:url');
 // Configuration
 // --------------------------------------------------
 const PORT = Number(process.env.PORT) || 3000;
-const HOST = process.env.HOST || '127.0.0.1';
+const HOST = process.env.HOST || '0.0.0.0';
 const ROOT_DIR = __dirname;
 
 const MAKE_WEBHOOK_URL = (process.env.MAKE_WEBHOOK_URL || '').trim();
